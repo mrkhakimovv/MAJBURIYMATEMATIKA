@@ -1,0 +1,50 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Registered app user",
+      "type": "object",
+      "properties": {
+        "telegramId": { "type": "string" },
+        "username": { "type": "string" },
+        "appUsername": { "type": "string" },
+        "appCode": { "type": "string" },
+        "fullName": { "type": "string" },
+        "phone": { "type": "string" },
+        "isAdmin": { "type": "boolean" },
+        "totalCorrect": { "type": "number" },
+        "totalTests": { "type": "number" },
+        "timeSpent": { "type": "number" },
+        "avatarData": { "type": "string" },
+        "lastNameUpdatedAt": { "type": "number" },
+        "lastUsernameUpdatedAt": { "type": "number" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["telegramId", "appUsername", "appCode", "fullName"]
+    },
+    "Question": {
+      "title": "Question",
+      "description": "Math question from admin",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string" },
+        "imageData": { "type": "string" },
+        "options": { "type": "string" },
+        "correctIndex": { "type": "number" },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["createdAt", "difficulty", "correctIndex", "options"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "All registered users"
+    },
+    "questions/{questionId}": {
+      "schema": { "$ref": "#/entities/Question" },
+      "description": "All test questions"
+    }
+  }
+}

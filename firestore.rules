@@ -1,0 +1,26 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper function to identify the Express backend server
+    function isExpressServer() {
+      return request.auth != null && request.auth.token.email == 'server@majburiy.local';
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    match /users/{userId} {
+      // Only the Express backend is allowed to interact directly with the database.
+      // All user interaction is proxied through the Express REST API.
+      allow read, write: if isExpressServer();
+    }
+
+    match /questions/{questionId} {
+      // Only the Express backend is allowed to interact directly with the database.
+      // All user interaction is proxied through the Express REST API.
+      allow read, write: if isExpressServer();
+    }
+  }
+}

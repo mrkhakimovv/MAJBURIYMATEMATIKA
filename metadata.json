@@ -1,0 +1,6 @@
+{
+  "name": "Majburiy Matematika",
+  "description": "Telegram Mini App for compulsory mathematics tests in Uzbek language.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

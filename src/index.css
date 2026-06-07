@@ -1,0 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Helvetica Neue", Arial, sans-serif;
+  --color-primary: #6C63FF;
+  --color-primary-light: #A5A1FF;
+  --color-border: #E5E7EB;
+  --color-bg-body: #F9FAFB;
+}
+
+body {
+  background-color: #F3F4F6;
+  color: #1F2937;
+}
